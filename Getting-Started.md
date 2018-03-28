@@ -14,7 +14,7 @@ This example will use geolocation data from ipapi to enrich a CSV file of IP add
 Clone the IPApi enricher into a directory of your choice.
 
 ```bash
-git clone [https://github.com/midas-science/enricher-ipapi](https://github.com/midas-science/enricher-ipapi)
+git clone https://github.com/midas-science/enricher-ipapi
 ```
 
 ## Step 2 - Create a CSV source file with IP addresses
@@ -72,6 +72,4 @@ midas enrich -c "PATH_TO_YOUR_CONFIG"
 
 That's it. Your file is enriched!
 
-If you want to build your own enricher checkout
-
-[Develop your own Enricher](https://github.com/midas-science/midas/wiki/Develop-your-own-Enricher)
+If you want to build your own enricher checkout [Develop your own Enricher](https://github.com/midas-science/midas/wiki/Develop-your-own-Enricher)
