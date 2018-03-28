@@ -16,7 +16,7 @@ The following code skeleton shows how such an enricher class is structured:
 
 #### Calling an API
 
-The main method in each enricher is `process()`. This method is responsible for sending the data to the API endpoint and to process and transform the response. The input parameter of `process()` , i.e. `input_data` , is the data point that was defined via JSONPath in the configuration. It is mandatory that `process()`returns a promise.
+The main method in each enricher is `process()`. This method is responsible for sending the data to the API endpoint and to process and transform the response. The input parameter of `process()` , i.e. `input_data` , is the data point that was defined via [JSON Path](http://goessner.net/articles/JsonPath/) in the configuration. It is mandatory that `process()`returns a promise.
 
 **Let's see an example:**
 
