@@ -5,13 +5,13 @@ By default, each enricher is bundled with [*request-promise*](https://github.com
 The following code skeleton shows how such an enricher class is structured:
 
 ```javascript
-    class Enricher {
-      constructor(rp, inputData, config) {}
-      getConfig() {}
-      getName() {}
-      setData(inputData) {}
-      process(inputData) {}
-    };
+class Enricher {
+    constructor(rp, inputData, config) {}
+    getConfig() {}
+    getName() {}
+    setData(inputData) {}
+    process(inputData) {}
+};
 ```
 
 #### Calling an API
@@ -23,41 +23,41 @@ The main method in each enricher is `process()`. This method is responsible for 
 The following `process()`method will send `input_data`to the ipapi.co API and return the response as a Promise. 
 
 ```javascript
-    process(input_data) {
-    
-            /* ipapi REST API 
-            https://ipapi.co/api/
-            Endpoint
-            GET https://ipapi.co/{ip}/{format}/
-         
-            */
-    
-            let req_url = 'https://ipapi.co/' + input_data +'/json/';
-            let options = {
-                uri: req_url,
-                headers: {
-                    'User-Agent': 'midas'
-                },
-                json: true // Automatically parses the JSON string in the response
-            };
-    
-            return this.rp(options).then((result) => {
-                let _result = [];
-    
-                try {
-                    delete result.ip;
-                    _result = result;
-                } catch (e) {
-                    _result = null
-                }
-    
-                return Promise.resolve(_result);
-            }).catch((err) => {
-    
-                return Promise.resolve('ERROR HAPPENED');
-            });
-    
+process(input_data) {
+
+    /* ipapi REST API 
+    https://ipapi.co/api/
+    Endpoint
+    GET https://ipapi.co/{ip}/{format}/
+ 
+    */
+
+    let req_url = 'https://ipapi.co/' + input_data + '/json/';
+    let options = {
+        uri: req_url,
+        headers: {
+            'User-Agent': 'midas'
+        },
+        json: true // Automatically parses the JSON string in the response
+    };
+
+    return this.rp(options).then((result) => {
+        let _result = [];
+
+        try {
+            delete result.ip;
+            _result = result;
+        } catch (e) {
+            _result = null
         }
+
+        return Promise.resolve(_result);
+    }).catch((err) => {
+
+        return Promise.resolve('ERROR HAPPENED');
+    });
+
+}
 ```
  
 
@@ -68,15 +68,15 @@ Some APIs may require an authentication before you can use them. Usually, it's n
 For example:
 
 ```json
-    {
-    			"name": "Ipapi",
-    			"path": "ABSOLUTE_PATH_TO_YOUR_ENRICHER",
-    			"config": {
-    				"input_parameter": "$.*.ip_address",
-    				"target_property": "ip_location",
-    				"access_token" : "my_access_token"
-    			}
-    		}
+{  
+   "name":"Ipapi",
+   "path":"ABSOLUTE_PATH_TO_YOUR_ENRICHER",
+   "config":{  
+      "input_parameter":"$.*.ip_address",
+      "target_property":"ip_location",
+      "access_token":"my_access_token"
+   }
+}
 ```
 
 Basically, you can define whatever you want in the configuration object. Within the enricher class, the configuration can be accessed via `this.getConfig()`.
@@ -86,10 +86,10 @@ Basically, you can define whatever you want in the configuration object. Within 
 The following code skeleton can be used as a starting point to create a new enricher:
 
 ```javascript
-    "use strict";
-    var Enricher = class Enricher {
-    
-      constructor(rp, inputData, config) {
+"use strict";
+var Enricher = class Enricher {
+
+    constructor(rp, inputData, config) {
         //npm request-promise is used for handling requests
         //see: https://github.com/request/request-promise
         this.rp = rp;
@@ -97,27 +97,27 @@ The following code skeleton can be used as a starting point to create a new enri
         this.inputData = inputData;
         //loads config for this enrichment
         this.config = config;
-      }
-    
-      getConfig() {
+    }
+
+    getConfig() {
         return this.config;
-      }
-    
-      getName() {
+    }
+
+    getName() {
         return 'Enricher';
-      }
-    
-      setData(inputData) {
+    }
+
+    setData(inputData) {
         this.inputData = inputData;
-      }
-    
-      process(inputData) {
+    }
+
+    process(inputData) {
         // Do stuff here
-        return Promise.resolve(inputData);    
-      }
-    };
-    
-    module.exports.Enricher = Enricher;
+        return Promise.resolve(inputData);
+    }
+};
+
+module.exports.Enricher = Enricher;
 ```
 
 You can find various pre-made enrichers in the official midas repository.
@@ -128,16 +128,18 @@ Don't bother, midas will take care of it! The only thing you have to do is to de
 
  
 ```json
-    			"name": "Ipapi",
-    			"path": "ABSOLUTE_PATH_TO_YOUR_ENRICHER",
-    			"config": {
-    				"input_parameter": "$.*.ip_address",
-    				"target_property": "ip_location",
-    				"rate_limit": {
-    					"number_of_requests": 10,
-    					"time_window": "s"
-    				}
-    			}
+{
+   "name":"Ipapi",
+   "path":"ABSOLUTE_PATH_TO_YOUR_ENRICHER",
+   "config":{
+      "input_parameter":"$.*.ip_address",
+      "target_property":"ip_location",
+      "rate_limit":{
+         "number_of_requests":10,
+         "time_window":"s"
+      }
+   }
+}
 ```
 
 Read the [pipeline configuration](https://github.com/midas-science/midas/wiki/Pipeline-Configuration) guide for more information about rate limiting.
