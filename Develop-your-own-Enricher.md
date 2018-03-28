@@ -128,16 +128,14 @@ Don't bother, midas will take care of it! The only thing you have to do is to de
 
  
 ```json
-{
-   "name":"Ipapi",
-   "path":"ABSOLUTE_PATH_TO_YOUR_ENRICHER",
-   "config":{
-      "input_parameter":"$.*.ip_address",
-      "target_property":"ip_location",
-      "rate_limit":{
-         "number_of_requests":10,
-         "time_window":"s"
-      }
+"name":"Ipapi",
+"path":"ABSOLUTE_PATH_TO_YOUR_ENRICHER",
+"config":{
+   "input_parameter":"$.*.ip_address",
+   "target_property":"ip_location",
+   "rate_limit":{
+      "number_of_requests":10,
+      "time_window":"s"
    }
 }
 ```
