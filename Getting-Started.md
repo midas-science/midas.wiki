@@ -60,7 +60,7 @@ Create a file named config.json in which you copy the following and add the abso
     }
 ```
 
-This config tells midas that your pipeline called "IPEnrichment" should enrich the source file of type CSV with the ipapi enricher. The input_parameter tells the enricher which column of the CSV should be used for the API request to ipapi.co. You need to define the input_parameter as JSON Path. target_property defines how the newly created column is called. For this example it's not relevant, because it will be overwritten when using CSV. 
+This config tells midas that your pipeline called "IPEnrichment" should enrich the source file of type CSV with the ipapi enricher. The input_parameter tells the enricher which column of the CSV should be used for the API request to ipapi.co. You need to define the `input_parameter` as [JSON Path](http://goessner.net/articles/JsonPath/). target_property defines how the newly created column is called. For this example it's not relevant, because it will be overwritten when using CSV. 
 
 ## **Step 4 - Run your Pipeline**
 
@@ -74,4 +74,4 @@ That's it. Your file is enriched!
 
 If you want to build your own enricher checkout
 
-[Develop your own Enricher](https://www.notion.so/1a9cb929-15bf-4834-9a92-8e6a1c8c1069)
+[Develop your own Enricher](https://github.com/midas-science/midas/wiki/Develop-your-own-Enricher)
