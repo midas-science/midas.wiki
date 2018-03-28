@@ -103,10 +103,10 @@ Most APIs will implement some kind of rate limits, i.e. you are only allowed to 
 
 Basically, `rate_limit` is an object with the two following properties:
 
-    | Property           | Possible values                                                  |
-    |--------------------|------------------------------------------------------------------|
-    | number_of_requests | <ul><li>-1 : Unlimited</li><li>N : Number of requests</li></ul>  |
-    | time_window        | <ul><li>s : Second</li><li>m : Minute</li><li>h : Hour</li></ul> |
+| Property           | Possible values                                                  |
+|--------------------|------------------------------------------------------------------|
+| number_of_requests | <ul><li>-1 : Unlimited</li><li>N : Number of requests</li></ul>  |
+| time_window        | <ul><li>s : Second</li><li>m : Minute</li><li>h : Hour</li></ul> |
 
 In the example below, midas will make a maximum of 100 requests per minute.
 
