@@ -1,6 +1,6 @@
 A **midas** enricher is just a JavaScript class which is responsible for taking the input data from the source file, sending it to an external data source and returning the result as a Promise. 
 
-By default, each enricher is bundled with *request-promise* to easily make asynchronous HTTP calls. However, you can use any other library that you want. 
+By default, each enricher is bundled with [*request-promise*](https://github.com/request/request-promise) to easily make asynchronous HTTP calls. However, you can use any other library that you want. 
 
 The following code skeleton shows how such an enricher class is structured:
 
@@ -14,7 +14,7 @@ The following code skeleton shows how such an enricher class is structured:
     };
 ```
 
-####Calling an API
+#### Calling an API
 
 The main method in each enricher is `process()`. This method is responsible for sending the data to the API endpoint and to process and transform the response. The input parameter of `process()` , i.e. `input_data` , is the data point that was defined via JSONPath in the configuration. It is mandatory that `process()`returns a promise.
 
@@ -140,4 +140,4 @@ Don't bother, midas will take care of it! The only thing you have to do is to de
     			}
 ```
 
-Read the pipeline configuration guide for more information about rate limiting.
+Read the [pipeline configuration](https://github.com/midas-science/midas/wiki/Pipeline-Configuration) guide for more information about rate limiting.
